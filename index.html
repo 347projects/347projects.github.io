@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="chelsea.css?v=14">
+  <link rel="stylesheet" href="chelsea.css?v=15">
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
   <link rel="icon" href="favicon-192.png?v=2" sizes="192x192" type="image/png">
@@ -30,7 +30,7 @@ body.sg .sg-btn{cursor:pointer!important}
 @keyframes sg-spin{from{transform:rotateY(0)}to{transform:rotateY(720deg)}}
 body.sg-kick main{animation:sg-kick .09s}
 @keyframes sg-kick{50%{transform:translate(1px,-1px)}}
-</style>
+.sg-sight{position:fixed;left:0;top:0;width:48px;height:48px;margin:-24px 0 0 -24px;z-index:58;pointer-events:none;opacity:0;transform:scale(1.6);transition:opacity .15s,transform .15s}.sg-sight.show{opacity:1;transform:scale(1)}.sg-sight svg{width:100%;height:100%}</style>
 </head>
 
 <body>
@@ -123,19 +123,31 @@ function hole(x,y,parent,px,py){var d=document.createElement("div");d.className=
   d.style.setProperty("--r",Math.floor(Math.random()*360)+"deg");
   d.style.left=px+"px";d.style.top=py+"px";parent.appendChild(d)}
 btn.addEventListener("click",function(e){e.stopPropagation();on=!on;document.body.classList.toggle("sg",on);
-  btn.textContent=on?"End hostile takeover":"Hostile takeover mode";if(on)splitLetters()});
+  btn.textContent=on?"End hostile takeover":"Hostile takeover mode";if(!on)hideSight();if(on)splitLetters()});
+var touch=window.matchMedia("(hover: none), (pointer: coarse)").matches;
+var sight=document.createElement("div");sight.className="sg-sight";
+sight.innerHTML='<svg viewBox="0 0 48 48"><g fill="none" stroke="#e8b4a8" stroke-width="2"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="2" fill="#e8b4a8"/><path d="M24 2v12M24 34v12M2 24h12M34 24h12"/></g></svg>';
+document.body.appendChild(sight);var aim=null;
+function shoot(x,y){
+  var el=document.elementFromPoint(x,y);if(!el)return;
+  document.body.classList.remove("sg-kick");void document.body.offsetWidth;document.body.classList.add("sg-kick");
+  var t=el.closest&&el.closest(".tower");
+  if(t){if(!t.classList.contains("fallen")&&window.__347){t.classList.remove("apart");window.__347.fall(t)}return}
+  var l=el.closest&&el.closest(".ltr");
+  if(l){l.classList.remove("spin");void l.offsetWidth;l.classList.add("spin");return}
+  var w=el.closest&&el.closest(".ticker li");
+  if(w){var r=w.getBoundingClientRect();hole(0,0,w,x-r.left,y-r.top);return}
+  hole(0,0,layer,x+window.scrollX,y+window.scrollY);
+}
+function hideSight(){aim=null;sight.classList.remove("show")}
 document.addEventListener("click",function(e){
   if(!on||e.target===btn)return;
   e.preventDefault();e.stopPropagation();
-  document.body.classList.remove("sg-kick");void document.body.offsetWidth;document.body.classList.add("sg-kick");
-  var t=e.target.closest&&e.target.closest(".tower");
-  if(t){if(!t.classList.contains("fallen")&&window.__347){t.classList.remove("apart");window.__347.fall(t)}return}
-  var l=e.target.closest&&e.target.closest(".ltr");
-  if(l){l.classList.remove("spin");void l.offsetWidth;l.classList.add("spin");return}
-  var w=e.target.closest&&e.target.closest(".ticker li");
-  if(w){var r=w.getBoundingClientRect();hole(0,0,w,e.clientX-r.left,e.clientY-r.top);return}
-  hole(0,0,layer,e.pageX,e.pageY);
+  if(!touch){shoot(e.clientX,e.clientY);return}
+  if(aim&&Math.hypot(e.clientX-aim[0],e.clientY-aim[1])<44){var a=aim;hideSight();shoot(a[0],a[1]);return}
+  aim=[e.clientX,e.clientY];sight.style.left=aim[0]+"px";sight.style.top=aim[1]+"px";sight.classList.add("show");
 },true);
+window.addEventListener("scroll",function(){if(aim)hideSight()},{passive:true});
 })()</script>
 </body>
 </html>
