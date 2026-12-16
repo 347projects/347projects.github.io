@@ -567,8 +567,8 @@ a {
   background: var(--blush);
 }
 
-.ticker-top .ticker-track { animation: ticker-left 38s linear infinite; }
-.ticker-bottom .ticker-track { animation: ticker-right 55s linear infinite; }
+.ticker-top .ticker-track { animation: ticker-left 70s linear infinite; }
+.ticker-bottom .ticker-track { animation: ticker-right 60s linear infinite; }
 
 @keyframes ticker-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes ticker-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
