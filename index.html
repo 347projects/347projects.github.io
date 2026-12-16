@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="chelsea.css?v=11">
+  <link rel="stylesheet" href="chelsea.css?v=12">
   <link rel="icon" href="favicon3.png" type="image/png">
   <link rel="apple-touch-icon" href="favicon3.png">
   <style>.hero-copy .mark{display:block;margin:0 auto 1.75rem;opacity:0;animation:rise .9s cubic-bezier(.22,1,.36,1) .1s forwards}.mark .cube{transition:transform .45s cubic-bezier(.22,1,.36,1)}.mark .tower{cursor:pointer}@media (hover:hover){.mark .tower:hover .cube{transform:translateY(calc(var(--i) * -7px))}}.mark .tower.apart .cube{transform:translateY(calc(var(--i) * -7px))}.mark .cube{transform-box:fill-box;transform-origin:50% 50%}.mark .tower.fallen .cube{transition:transform .7s cubic-bezier(.5,0,.3,1.25);transition-delay:calc(var(--i) * 45ms);transform:translate(calc(var(--i) * 20.8px),calc(var(--i) * 12px)) rotate(360deg)}
@@ -98,7 +98,7 @@ towers.forEach(function(t){t.addEventListener("click",function(){act(t)})});
 })()</script>
 <script>(function(){
 var on=false,layer=document.createElement("div");layer.className="sg-holes";document.body.appendChild(layer);
-var btn=document.createElement("button");btn.className="sg-btn";btn.type="button";btn.textContent="Shooting gallery";document.body.appendChild(btn);
+var btn=document.createElement("button");btn.className="sg-btn";btn.type="button";btn.textContent="Hostile takeover mode";document.body.appendChild(btn);
 var h1=document.querySelector(".hero-brand");
 function splitLetters(){ if(!h1||h1._split)return; h1._split=1;
   (function walk(n){[].slice.call(n.childNodes).forEach(function(c){
@@ -121,7 +121,7 @@ function hole(x,y,parent,px,py){var d=document.createElement("div");d.className=
   d.style.setProperty("--r",Math.floor(Math.random()*360)+"deg");
   d.style.left=px+"px";d.style.top=py+"px";parent.appendChild(d)}
 btn.addEventListener("click",function(e){e.stopPropagation();on=!on;document.body.classList.toggle("sg",on);
-  btn.textContent=on?"Stop shooting":"Shooting gallery";if(on)splitLetters()});
+  btn.textContent=on?"End hostile takeover":"Hostile takeover mode";if(on)splitLetters()});
 document.addEventListener("click",function(e){
   if(!on||e.target===btn)return;
   e.preventDefault();e.stopPropagation();
